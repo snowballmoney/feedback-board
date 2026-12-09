@@ -49,7 +49,7 @@ export class MemoryStore implements FeedbackStore {
   private changeVotes(id: number, delta: number): FeatureRequest | null {
     const row = this.rows.get(id);
     if (!row) return null;
-    row.votes += delta;
+    row.votes = Math.max(0, row.votes + delta);
     return { ...row };
   }
 }

@@ -97,7 +97,7 @@ export class PostgresStore implements FeedbackStore {
   private async changeVotes(id: number, delta: number): Promise<FeatureRequest | null> {
     await this.ensureSchema();
     const rows = await this.sql.unsafe<Row[]>(
-      `UPDATE feature_requests SET votes = votes + $2 WHERE id = $1 RETURNING ${COLUMNS}`,
+      `UPDATE feature_requests SET votes = GREATEST(0, votes + $2) WHERE id = $1 RETURNING ${COLUMNS}`,
       [id, delta],
     );
     return rows[0] ? toRequest(rows[0]) : null;

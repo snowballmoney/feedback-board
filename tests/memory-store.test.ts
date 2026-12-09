@@ -31,6 +31,18 @@ describe("MemoryStore", () => {
     expect(updated?.votes).toBe(1);
   });
 
+  it("keeps a request at zero after repeated vote removals", async () => {
+    const store = new MemoryStore();
+    const { id, votes } = await store.create({ title: "Dark mode", description: null });
+    expect(votes).toBe(0);
+    expect((await store.removeVote(id))?.votes).toBe(0);
+
+    await store.upvote(id);
+    expect((await store.removeVote(id))?.votes).toBe(0);
+    expect((await store.removeVote(id))?.votes).toBe(0);
+    expect((await store.get(id))?.votes).toBe(0);
+  });
+
   it("returns null when voting on a missing request", async () => {
     const store = new MemoryStore();
     expect(await store.upvote(99)).toBeNull();

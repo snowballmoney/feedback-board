@@ -71,6 +71,17 @@ describe("POST/DELETE /api/requests/:id/vote", () => {
     expect((await down.json()).data.votes).toBe(1);
   });
 
+  it("returns the request with zero votes on repeated downvotes", async () => {
+    const { id, votes } = await createOne();
+    expect(votes).toBe(0);
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await removeVote(voteRequest(), ctx(id));
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({ data: { id, votes: 0 }, error: null });
+    }
+  });
+
   it("returns 404 for an unknown request", async () => {
     expect((await upvote(voteRequest(), ctx(999))).status).toBe(404);
     expect((await removeVote(voteRequest(), ctx(999))).status).toBe(404);

@@ -39,7 +39,7 @@ export function VoteControls({ id, votes }: Props) {
         type="button"
         className={styles.button}
         onClick={() => send("DELETE")}
-        disabled={busy}
+        disabled={busy || votes === 0}
         aria-label="Remove my vote"
         title="Remove my vote"
       >
