@@ -9,7 +9,9 @@ describe("MemoryStore", () => {
   it("creates a request with zero votes and an id", async () => {
     const store = new MemoryStore();
     const created = await store.create({ title: "Dark mode", description: null });
-    expect(created).toMatchObject({ id: 1, title: "Dark mode", description: null, votes: 0 });
+    expect(created).toMatchObject({
+      id: 1, title: "Dark mode", description: null, votes: 0, status: "Open",
+    });
     expect(new Date(created.createdAt).toString()).not.toBe("Invalid Date");
   });
 
@@ -53,14 +55,17 @@ describe("MemoryStore", () => {
     const store = new MemoryStore();
     const created = await store.create({ title: "Dark mode", description: null });
     created.votes = 100;
+    created.status = "Done";
     (await store.list())[0].title = "changed";
-    expect(await store.get(created.id)).toMatchObject({ title: "Dark mode", votes: 0 });
+    expect(await store.get(created.id)).toMatchObject({
+      title: "Dark mode", votes: 0, status: "Open",
+    });
   });
 
   it("accepts seed data with votes", async () => {
     const store = new MemoryStore([
       { title: "Seeded", description: "From seed", votes: 5 },
     ]);
-    expect(await store.list()).toMatchObject([{ title: "Seeded", votes: 5 }]);
+    expect(await store.list()).toMatchObject([{ title: "Seeded", votes: 5, status: "Open" }]);
   });
 });

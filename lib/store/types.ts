@@ -1,8 +1,12 @@
+export const REQUEST_STATUSES = ["Open", "Planned", "Done"] as const;
+export type RequestStatus = (typeof REQUEST_STATUSES)[number];
+
 export type FeatureRequest = {
   id: number;
   title: string;
   description: string | null;
   votes: number;
+  status: RequestStatus;
   createdAt: string; // ISO-8601
 };
 
@@ -19,6 +23,7 @@ export interface FeedbackStore {
   /** All requests, most votes first; ties broken by newest first. */
   list(): Promise<FeatureRequest[]>;
   get(id: number): Promise<FeatureRequest | null>;
+  /** Creates an Open request. */
   create(input: NewFeatureRequest): Promise<FeatureRequest>;
   /** Adds one vote. Returns the updated request, or null if it does not exist. */
   upvote(id: number): Promise<FeatureRequest | null>;

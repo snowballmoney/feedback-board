@@ -37,12 +37,16 @@ describe("GET /api/requests", () => {
 
 describe("POST /api/requests", () => {
   it("creates a request and returns 201", async () => {
-    const response = await POST(jsonRequest({ title: "  Dark mode ", description: "Please" }));
+    const response = await POST(jsonRequest({
+      title: "  Dark mode ", description: "Please", status: "Done",
+    }));
     expect(response.status).toBe(201);
     const body = await response.json();
     expect(body.error).toBeNull();
-    expect(body.data).toMatchObject({ title: "Dark mode", description: "Please", votes: 0 });
-    expect((await (await GET()).json()).data).toHaveLength(1);
+    expect(body.data).toMatchObject({
+      title: "Dark mode", description: "Please", votes: 0, status: "Open",
+    });
+    expect((await (await GET()).json()).data).toEqual([body.data]);
   });
 
   it("returns 400 for an invalid title", async () => {
@@ -64,11 +68,11 @@ describe("POST/DELETE /api/requests/:id/vote", () => {
     const { id } = await createOne();
     await upvote(voteRequest(), ctx(id));
     const up = await upvote(voteRequest(), ctx(id));
-    expect((await up.json()).data.votes).toBe(2);
+    expect((await up.json()).data).toMatchObject({ votes: 2, status: "Open" });
 
     const down = await removeVote(voteRequest(), ctx(id));
     expect(down.status).toBe(200);
-    expect((await down.json()).data.votes).toBe(1);
+    expect((await down.json()).data).toMatchObject({ votes: 1, status: "Open" });
   });
 
   it("returns 404 for an unknown request", async () => {

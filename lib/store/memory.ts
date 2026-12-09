@@ -40,6 +40,7 @@ export class MemoryStore implements FeedbackStore {
       title: input.title,
       description: input.description,
       votes: 0,
+      status: "Open",
       createdAt: new Date().toISOString(),
     };
     this.rows.set(row.id, row);

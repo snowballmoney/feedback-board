@@ -14,6 +14,8 @@ export const SCHEMA_STATEMENTS: string[] = [
      votes       INTEGER     NOT NULL DEFAULT 0,
      created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
    )`,
+  `ALTER TABLE feature_requests ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'Open'
+     CHECK (status IN ('Open', 'Planned', 'Done'))`,
 ];
 
 type Row = {
@@ -21,6 +23,7 @@ type Row = {
   title: string;
   description: string | null;
   votes: number;
+  status: FeatureRequest["status"];
   created_at: Date;
 };
 
@@ -30,11 +33,12 @@ function toRequest(row: Row): FeatureRequest {
     title: row.title,
     description: row.description,
     votes: row.votes,
+    status: row.status,
     createdAt: row.created_at.toISOString(),
   };
 }
 
-const COLUMNS = "id, title, description, votes, created_at";
+const COLUMNS = "id, title, description, votes, status, created_at";
 
 /** Postgres store (e.g. Neon on Vercel). Used when DATABASE_URL is set. */
 export class PostgresStore implements FeedbackStore {
