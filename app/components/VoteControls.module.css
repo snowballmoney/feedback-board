@@ -1,35 +1,68 @@
 .controls {
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  min-width: 56px;
-}
-
-.button {
-  width: 44px;
-  height: 34px;
+  width: 56px;
+  padding: 4px;
+  background: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.85rem;
+}
+
+.upvote,
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease), opacity var(--ease);
 }
 
-.button:hover:not(:disabled) {
+.upvote {
+  height: 30px;
+  color: var(--accent);
+}
+
+.upvote:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-strong);
+}
+
+.upvote:active:not(:disabled) {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
-.button:disabled {
-  opacity: 0.6;
+.remove {
+  height: 22px;
+  color: var(--muted);
+}
+
+.remove:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.upvote:disabled,
+.remove:disabled {
+  opacity: 0.45;
   cursor: progress;
 }
 
 .votes {
-  font-size: 1.4rem;
+  padding: 2px 0;
+  font-size: 1.125rem;
   font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
 }
